@@ -5,13 +5,15 @@
 We answer Chandran and Sahoo’s Question 3.1 (arXiv:2505.12376v1, §3, p. 10) negatively by finding large induced complete multipartite graphs among the zero divisors modulo N. For N with a ≥ 2 distinct prime divisors, let B be the largest integer with B² dividing N. We prove that the cubicity has order log N + a log B, uniformly in N. The upper bound uses a cyclic ordering of the primes at which a residue has small valuation. For squarefree N the order is logarithmic, whereas for cubes of squarefree integers it is a log N.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25556087](https://doi.org/10.5281/zenodo.25556087)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25556086](https://doi.org/10.5281/zenodo.25556086)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [chandran-sahoo-question-3-1](https://mathesis-omega-research.apps.chrono-ai.fun/papers/chandran-sahoo-question-3-1?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A negative answer to Chandran and Sahoo's cubicity question for zero-divisor graphs. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/chandran-sahoo-question-3-1?version=2
+Haobo Ma, Wenlin Zhang (2026). A negative answer to Chandran and Sahoo's cubicity question for zero-divisor graphs. Mathesis, version 2. https://doi.org/10.5281/zenodo.25556087
 
 ## Statement progress
 
