@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 75589,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "7030c68553c8c473dd0a81124cf68978d12ccba7b98e79a6eede3674ec9ad9d1",
+      "sha256": "7030c68553c8c473dd0a81124cf68978d12ccba7b98e79a6eede3674ec9ad9d1"
+    },
+    "source": {
+      "bytes": 7243,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "4be4d2f42cfc17f36dcc4004126a6b196a312777031187d8dd95a915a32017a1",
+      "sha256": "4be4d2f42cfc17f36dcc4004126a6b196a312777031187d8dd95a915a32017a1"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer Chandran and Sahoo’s Question 3.1 (arXiv:2505.12376v1, §3, p. 10) negatively by finding large induced complete multipartite graphs among the zero divisors modulo N. For N with a ≥ 2 distinct prime divisors, let B be the largest integer with B² dividing N. We prove that the cubicity has order log N + a log B, uniformly in N. The upper bound uses a cyclic ordering of the primes at which a residue has small valuation. For squarefree N the order is logarithmic, whereas for cubes of squarefree integers it is a log N.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/ZeroDivisor/ChandranSahooCubicityRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 75589,
+      "sha256": "7030c68553c8c473dd0a81124cf68978d12ccba7b98e79a6eede3674ec9ad9d1",
+      "url": "/api/v1/collected-papers/chandran-sahoo-question-3-1/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-23T08:36:48.846725514Z",
+    "record": "chandran-sahoo-question-3-1",
+    "repository_name": "10.5281-zenodo.25556086-a-negative-answer-to-chandran-and-sahoo-s-cubicity-question-for-zero",
+    "source": {
+      "bytes": 7243,
+      "sha256": "4be4d2f42cfc17f36dcc4004126a6b196a312777031187d8dd95a915a32017a1",
+      "url": "/api/v1/collected-papers/chandran-sahoo-question-3-1/files/source?version=2"
+    },
+    "title": "A negative answer to Chandran and Sahoo's cubicity question for zero-divisor graphs",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-23T08:36:48.846725514Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "chandran-sahoo-question-3-1"
+  }
+}

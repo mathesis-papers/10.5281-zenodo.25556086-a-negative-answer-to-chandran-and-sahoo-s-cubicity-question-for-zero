@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A negative answer to Chandran and Sahoo's cubicity question for zero-divisor graphs},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Cubicity of zero-divisor graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\cub}{cub}
+\newcommand{\Z}{\mathbb Z}
+\title{A negative answer to Chandran and Sahoo's cubicity question for zero-divisor graphs}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Chandran and Sahoo's Question~3.1 (arXiv:2505.12376v1,
+\S3, p.~10) negatively by finding large induced complete multipartite
+graphs among the zero divisors modulo $N$.
+For $N$ with $a\ge2$ distinct prime divisors, let $B$ be the largest
+integer with $B^2\mid N$. We prove that the cubicity has order
+$\log N+a\log B$, uniformly in $N$. The upper bound uses a cyclic
+ordering of the primes at which a residue has small valuation.
+For squarefree $N$ the order is logarithmic, whereas for cubes of
+squarefree integers it is $a\log N$.
+\end{abstract}
+
+\section{The question and the answer}
+Let $G_N=\Gamma(\Z_N)$ be the graph on the nonzero residues modulo
+$N\ge2$ with a nonzero annihilator. Two distinct vertices are adjacent
+if their product vanishes. Put $a=\omega(N)$, the number of distinct
+prime factors, and take logarithms to base two. Chandran and Sahoo
+\cite[Question~3.1, p.~10]{CS} ask
+\begin{quote}
+\textquotedblleft Is it possible to show $\Omega(\log N)\le\cub(\Gamma(\Z_N))\le
+O(a+\log N)$.\textquotedblright
+\end{quote}
+The lower estimate holds for $a\ge2$. The upper estimate fails because
+each prime can require its own set of coordinates to distinguish
+residues with the same pattern of divisibility.
+
+The cubicity $\cub(G)$ is the minimum dimension of an intersection
+representation by closed axis-parallel unit cubes. Two distinct vertices
+are adjacent exactly when their centres differ by at most one in every
+coordinate. A common positive side length rescales to one.
+Point cubes give only disjoint unions of cliques, also representable
+by unit intervals (or in dimension zero for a clique). Thus allowing
+side length zero as in \cite[pp.~1--2]{CS} makes no difference.
+
+\begin{theorem}\label{main}
+For integers $N$ with $a=\omega(N)\ge2$ distinct prime factors and
+$B=\max\{b\in\mathbb N:b^2\mid N\}$, the zero-divisor graph modulo $N$
+satisfies
+\[
+  \cub(\Gamma(\Z_N))=\Theta(\log N+a\log B)
+\]
+with absolute implied constants.
+\end{theorem}
+
+Chandran and Sahoo \cite[Corollary~2.9, p.~8]{CS} obtain the upper
+bound $a\lceil\log N\rceil$ using the inequality between cubicity and
+boxicity of Chandran and Mathew \cite[Theorem~1, p.~3]{CM}.
+Theorem~\ref{main} identifies precisely when logarithmic growth holds
+along a family with $a\ge2$, namely when $a\log B=O(\log N)$.
+
+\section{A cube representation}
+Factor $N=\prod_{i=1}^a p_i^{e_i}$ with distinct primes $p_i$ and
+positive exponents. Write
+\[
+ h_i=\lceil e_i/2\rceil,\quad c_i=p_i^{h_i},\quad
+ b_i=p_i^{e_i-h_i},\quad B=\prod_i b_i.
+\]
+By the Chinese remainder theorem a residue $x$ has coordinates
+$x_i\in\{0,\ldots,p_i^{e_i}-1\}$. Write $x_i=c_i H_i(x)+L_i(x)$
+with $0\le L_i(x)<c_i$. The vector $H(x)$ of quotients takes $B$
+possible values. Let $u_i(x)$ be the exponent of $p_i$ in $x_i$,
+setting $u_i(x)=e_i$ for zero. Thus $xy=0$ modulo $N$ exactly when $u_i(x)+u_i(y)\ge e_i$ for every $i$. Put
+\[
+ S(x)=\{i:u_i(x)<h_i\}=\{i:L_i(x)\ne0\}.
+\]
+A pair with a common index in these sets cannot have zero product.
+For disjoint sets, only an index belonging to exactly one set can
+prevent a zero product. We treat the two cases separately.
+
+For each $i$, assign one real coordinate
+\[
+ t_i(x)=
+ \begin{cases}
+ -1+u_i(x)/e_i & i\in S(x),\\
+  1-u_i(x)/e_i & i\notin S(x).
+ \end{cases}
+\]
+Values in each branch have diameter at most one. Across branches
+the distance is $1+(e_i-u_i(x)-u_i(y))/e_i$, so it exceeds one exactly
+when the product fails to vanish in component $i$.
+
+For $i\in S(x)$ let $s_x(i)$ be the successor of $i$ in the cyclically
+ordered set $S(x)$, in increasing order with wraparound. A singleton
+has itself as successor. In a block of
+$d_i=\lceil\log(aB(c_i-1))\rceil$ coordinates encode the triple
+\[
+             (s_x(i),H(x),L_i(x))
+\]
+injectively by a word over $\{-1,1\}$. There are at most
+$aB(c_i-1)$ triples. When $i\notin S(x)$ use the all-zero vector.
+Thus a block separates two centres by more than one precisely when
+both vertices use a sign word and their triples differ.
+
+Suppose $S(x)$ and $S(y)$ share an index and no block separates them.
+Starting at that index and following successors, equality of the
+triples forces the next index to be common at each step. The cycles
+therefore coincide. We recover equal low digits on the cycle, zero
+low digits off it, and equal quotient vectors. This forces $x=y$.
+Consequently the coordinates represent exactly $G_N$, and
+\begin{equation}\label{upper}
+ \cub(G_N)\le a+\sum_i d_i
+ \le 2a+a\log a+a\log B+\log(N/B).
+\end{equation}
+Here $\prod_i c_i=N/B$. Since $N\ge(a+1)!$ and at least half the
+factors in $a!$ are at least $a/2$, $a\log a=O(\log N)$.
+
+\section{Independent parts and the lower bound}
+We recall the lower bound in Roberts's multipartite cubicity formula
+\cite{R}. For an induced complete multipartite graph with at least
+two nonempty parts of sizes $m_i$, the required dimension is at least
+$\sum_i\lceil\log m_i\rceil$. Indeed, in a coordinate separating two
+centres of part $i$ with values $u<v$ and $v-u>1$, all other parts
+lie in $[v-1,u+1]$, of length less than one. The sets of separating
+coordinates are therefore disjoint across parts. In each such coordinate
+all of part $i$ lies in $[z-1,z+1]$ for the value $z$ of a fixed outside
+centre. Splitting this interval at $z$ gives one bit. Equal words would
+leave two vertices of the part unseparated everywhere, proving the bound.
+
+We enlarge the independent pairs used for boxicity in
+\cite[Lemma~2.2, pp.~3--4]{CS}. The following count groups residues
+by divisibility, as in Young's gcd classes \cite[Proposition~2.1]{Y}
+and the adjacency decomposition of Chattopadhyay, Patra and Sahoo
+\cite[Lemmas~2.3--2.4 and 2.7]{CPS}.
+
+Choose a set $I$ of at least two prime indices. Write
+$\delta_j=1$ if $e_j$ is even and $0$ otherwise, and
+$D=\prod_{j\in I}p_j^{\delta_j}$. For $i\in I$ take as part $i$ all
+residues satisfying
+\[
+ u_i=h_i-1,\qquad
+ u_j\ge h_j+\delta_j\ (j\in I\setminus\{i\}),\qquad
+ u_j\ge h_j\ (j\notin I).
+\]
+Products within part $i$ fail at $i$, since $2(h_i-1)<e_i$.
+Products across parts vanish, since $2h_i-1+\delta_i=e_i$ and
+$2h_j\ge e_j$. All parts are nonempty and disjoint, so every member
+has a nonzero annihilator in another part. At $i$ the exact valuation
+gives $(p_i-1)b_i$ choices. Elsewhere there are $b_j$ choices, divided
+by $p_j$ for even exponents in $I$. Hence
+\begin{equation}\label{parts}
+ m_i=(p_i-1)p_i^{\delta_i}B/D,\qquad
+ \cub(G_N)\ge\sum_{i\in I}\lceil\log m_i\rceil .
+\end{equation}
+
+For $a\ge3$ take the indices of the $\lceil a/2\rceil$ smallest $b_i$,
+breaking ties arbitrarily. Then $\log D\le\sum_{i\in I}\log b_i\le
+(|I|/a)\log B$ by averaging. Thus \eqref{parts} gives at least
+$(a/6)\log B$ dimensions.
+
+For the other term we strengthen the logarithmic estimate implicit
+in \cite[\S3, p.~10]{CS}. In their lower display the expression
+inside the logarithm, for the largest prime $q$, is at least
+$(1-1/q)/p$ for the smallest prime $p<q$, by retaining just these
+two primes in the product and subtracting at most $1/q$.
+This gives at least $\tfrac14\log N-\tfrac12$ since $p\le\sqrt N$.
+
+\begin{proposition}\label{prop:lower}
+For every composite $N$ other than a prime square,
+the zero-divisor graph modulo $N$ satisfies $\cub(\Gamma(\Z_N))\ge \tfrac12\log N-1$.
+\end{proposition}
+
+\begin{proof}
+Let $p$ and $q$ be the smallest and largest prime divisors of $N$,
+and put $M=N/p$. Then $q\mid M$. Consider the residues $pt$ with
+$1\le t<M$ and $q\nmid t$. These are distinct and annihilated by $M$.
+If $q>p$, their pairwise products lack the factor $q$. If $q=p$,
+then $N=p^e$ with $e\ge3$ and the products have valuation two.
+This also excludes a zero square, so $M$ is outside the set.
+There are $M-M/q$ leaves since $q\mid M$, and $M$ is adjacent to them all.
+In dimension $d$, splitting each coordinate at its value for $M$ gives
+$2^d\ge M(1-1/q)\ge\sqrt N/2$, since $p\le\sqrt N$.
+\end{proof}
+
+For primes the vertex set is empty, and for prime squares all nonzero
+multiples of the prime form a clique. Both have cubicity zero under
+\cite[Definition~1.3, p.~2]{CS}. Thus the range matters for the lower bound.
+
+For $a=2$, $a\log B\le\log N$. Together with \eqref{upper} and
+\eqref{parts}, Proposition~\ref{prop:lower} now proves Theorem~\ref{main}.
+
+\begin{corollary}\label{odd}
+Let $P=\prod_{i=1}^a p_i$ be a product of $a\ge2$ distinct primes
+and $N=P^{2r+1}$ with $r\ge1$ an integer. The zero-divisor graph modulo
+$N$ satisfies
+\[
+ \sum_i\lceil\log((p_i-1)P^r)\rceil
+ \le\cub(\Gamma(\Z_N))\le ar\log P+O(\log N).
+\]
+\end{corollary}
+\begin{proof}
+Take all indices in \eqref{parts}. Then $D=1$ and $B=P^r$.
+Apply \eqref{upper} for the second inequality.
+\end{proof}
+
+Take $r=1$ and let $P$ run through products of the first $a$ primes.
+Since $\log P\ge a$, we have
+\[
+ \frac{\cub(G_{P^3})}{a+\log(P^3)}
+ \ \ge\ \frac{a\log P}{a+3\log P}\ \ge\ \frac a4 .
+\]
+Both $a$ and the moduli tend to infinity. This rules out any uniform
+eventual constant and shows that the upper bound in
+\cite[Corollary~2.9]{CS} has the right order on this family.
+
+For squarefree $N$ the lower sum in \eqref{parts} with all indices
+is exact when $a=2$. Indeed, for distinct primes $p,q$ the graph
+modulo $pq$ is complete bipartite with parts of sizes $p-1,q-1$
+by the Chinese remainder theorem. Give each part its own block of
+$\lceil\log(\text{part size})\rceil$ coordinates, assigning distinct
+sign words there and zeros in the other block. This attains the lower
+sum. In particular $N=22$ gives cubicity $4$. The unrounded upper
+display in \cite[\S3, p.~10]{CS} gives $\log 1+\log 10<4$ here,
+so rounding matters. The exact value for general $N$ remains
+undetermined by these bounds.
+
+\section{Related questions}
+The last paragraph of \cite[\S3, p.~10]{CS} asks for lower bounds on
+cograph dimension. A cograph is built from single vertices by disjoint
+unions and joins (adding every cross edge). Write $\dim_{\rm COG}G$
+for the least number of cographs on the same vertices whose edge sets
+intersect to give $E(G)$. For a commutative ring $R$, $\Gamma(R)$ again uses nonzero zero divisors and zero products.
+
+\begin{proposition}\label{prop:cog}
+Let $R$ be a product of $k$ nonzero commutative rings with identity.
+For every integer $m\ge1$ with $2m+2\le k$, the cograph dimension of the zero-divisor graph of $R$ satisfies
+\[
+ \dim_{\rm COG}\Gamma(R)\ \ge\ \frac{m}{2\log(2m)+6}.
+\]
+\end{proposition}
+
+\begin{proof}
+Index $2m+2$ factors by $L,R',u_1,\ldots,u_m,v_1,\ldots,v_m$.
+Every nonempty proper subset of the factor set gives a vertex with ones
+on the subset and zeros elsewhere, annihilated by its complement.
+Two such distinct vertices are adjacent precisely for disjoint subsets.
+
+Given any labelled bipartite graph with sides $x_1,\ldots,x_m$ and
+$y_1,\ldots,y_m$, use the subsets
+\[
+ X_i=\{L,u_i\},\qquad
+ Y_j=\{R',v_j\}\cup\{u_i:x_i y_j\text{ is a nonedge}\}.
+\]
+They are distinct and proper. Each side has a common element, and the
+cross intersections encode exactly the missing edges. This realizes
+the graph as an induced subgraph.
+
+Restricting a cograph to a nonempty vertex set preserves its construction
+by pruning empty branches. Thus all $2^{m^2}$ bipartite graphs arise as
+intersections of $d=\dim_{\rm COG}\Gamma(R)$ labelled cographs on
+$n=2m$ vertices. Each cograph has an ordered binary construction tree
+with $n$ leaves. In preorder, the leaf/internal flags cost $2n-1$ bits
+and determine the shape recursively. The operations cost $n-1$ more
+bits, and the leaves have $n!$ labellings. Hence
+$2^{m^2}\le(2^{3n}n^n)^d$. Taking logarithms gives
+$m^2\le 2md(3+\log(2m))$, as required.
+\end{proof}
+
+The Chinese remainder theorem gives $k=a$ for $\Z_N$. For a finite
+nonzero reduced commutative ring with identity, the minimal primes
+intersect in the nilradical, which is zero. Each is maximal since a
+finite domain is a field, so the Chinese remainder theorem again
+applies, with $k$ the number of minimal primes. Taking
+$m=\lfloor(k-2)/2\rfloor$ gives order at least $k/\log k$ as $k$ grows.
+For the separate reduced-ring boxicity question, Chandran and Sahoo
+\cite[Theorem~1.12, p.~7]{CS2} give tight bounds for chromatic number
+at least three, and Caoduro and Neuwohner \cite[Theorem~8, p.~2]{CN}
+give the exact classification.
+
+\paragraph{Formal scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/ZeroDivisor/ChandranSahooCubicityRefutation.lean}{Lean source for the cubicity question},
+\texttt{result} proves the negation of \texttt{claim}, the eventual
+uniform bound with natural constant and $\lceil\log_2 N\rceil$.
+For $P$ the product of the first $a\ge2$ primes, the proof uses
+$P$ vertices per part modulo $P^3$ to force $P^a\le2^d$ for every
+real unit-cube representation of dimension $d$. Rounding a real
+constant up suffices for the formal statement. The two-sided order,
+the full part sizes, the odd-power bounds and the star and cograph
+estimates have written proofs here.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{R} F.~S. Roberts, \emph{On the boxicity and cubicity of a graph},
+in \emph{Recent Progress in Combinatorics}, Academic Press (1969),
+301--310.
+\bibitem{Y} Matthew Young, \emph{Adjacency matrices of zero-divisor graphs
+of integers modulo $n$}, Involve \textbf{8} (2015),
+\href{https://doi.org/10.2140/involve.2015.8.753}{doi:10.2140/involve.2015.8.753}.
+\bibitem{CPS} Sriparna Chattopadhyay, Kamal Lochan Patra and Binod Kumar
+Sahoo, \emph{Laplacian eigenvalues of the zero divisor graph of the ring
+$\Z_n$}, \href{https://arxiv.org/abs/1903.07841v1}{arXiv:1903.07841v1} (2019).
+\bibitem{CS} L. Sunil Chandran and Suraj Kumar Sahoo,
+\emph{Boxicity of Zero Divisor Graphs},
+\href{https://arxiv.org/abs/2505.12376v1}{arXiv:2505.12376v1} (2025).
+Journal version, \emph{Discrete Applied Mathematics} \textbf{391} (2026),
+127--136, \href{https://doi.org/10.1016/j.dam.2026.04.044}{doi:10.1016/j.dam.2026.04.044}.
+\bibitem{CM} L. Sunil Chandran and K. Ashik Mathew,
+\emph{An upper bound for Cubicity in terms of Boxicity},
+\href{https://arxiv.org/abs/math/0605486v1}{arXiv:math/0605486v1} (2006).
+\bibitem{CS2} L. Sunil Chandran and Suraj Kumar Sahoo,
+\emph{The boxicity of the compressed zero divisor graph of the ring of
+integers modulo $N$}, \href{https://arxiv.org/abs/2608.23539v1}{arXiv:2608.23539v1} (2026).
+\bibitem{CN} Marco Caoduro and Meike Neuwohner,
+\emph{Boxicity and Threshold Dimension of Zero Divisor Graphs},
+\href{https://arxiv.org/abs/2608.27381v1}{arXiv:2608.27381v1} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
